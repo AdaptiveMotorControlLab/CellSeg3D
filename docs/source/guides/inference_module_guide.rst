@@ -68,8 +68,12 @@ Interface and functionalities
 
 .. note::
     Pre-trained weights are downloaded automatically when first needed. By default they are stored inside the installed package.
-    To store them elsewhere, set the ``CELLSEG3D_WEIGHTS_DIR`` environment variable to the desired folder before launching napari,
-    e.g. ``export CELLSEG3D_WEIGHTS_DIR=~/cellseg3d/weights``.
+    To store them elsewhere, set the ``CELLSEG3D_WEIGHTS_DIR`` environment variable to the desired folder before launching napari:
+
+    * Linux/macOS: ``export CELLSEG3D_WEIGHTS_DIR=~/cellseg3d/weights``
+    * Windows (PowerShell): ``$env:CELLSEG3D_WEIGHTS_DIR = "$HOME\cellseg3d\weights"``
+
+    Weights already downloaded to the previous location are not moved.
 
 * **Inference parameters**:
 
