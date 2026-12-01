@@ -2,6 +2,7 @@
 
 import logging
 import math
+import os
 from datetime import datetime
 from pathlib import Path
 from typing import Union
@@ -27,6 +28,24 @@ Definitions of utility functions, classes, and variables
 """
 
 rand_gen = Generator(PCG64(12345))
+
+WEIGHTS_DIR_ENV_VAR = "CELLSEG3D_WEIGHTS_DIR"
+# Bundled folder holding pretrained_model_urls.json (default download location)
+PRETRAINED_URLS_DIR = (
+    Path(__file__).parent.resolve() / "code_models" / "models" / "pretrained"
+)
+
+
+def get_pretrained_weights_dir() -> Path:
+    """Returns the folder where pretrained weights are downloaded and loaded from.
+
+    Uses the path set in the CELLSEG3D_WEIGHTS_DIR environment variable if defined,
+    otherwise the pretrained folder inside the installed package.
+    """
+    custom_dir = os.environ.get(WEIGHTS_DIR_ENV_VAR)
+    if custom_dir:
+        return Path(custom_dir).expanduser().resolve()
+    return PRETRAINED_URLS_DIR
 
 
 ####################

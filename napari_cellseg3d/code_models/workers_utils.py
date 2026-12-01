@@ -20,7 +20,7 @@ from napari_cellseg3d.utils import LOGGER as logger
 if TYPE_CHECKING:
     from napari_cellseg3d.code_models.instance_segmentation import ImageStats
 
-PRETRAINED_WEIGHTS_DIR = Path(__file__).parent.resolve() / Path("models/pretrained")
+PRETRAINED_WEIGHTS_DIR = utils.get_pretrained_weights_dir()
 
 
 class WeightsDownloader:
@@ -52,7 +52,8 @@ class WeightsDownloader:
 
         logger.info("*" * 20)
         pretrained_folder_path = PRETRAINED_WEIGHTS_DIR
-        json_path = pretrained_folder_path / Path("pretrained_model_urls.json")
+        pretrained_folder_path.mkdir(parents=True, exist_ok=True)
+        json_path = utils.PRETRAINED_URLS_DIR / Path("pretrained_model_urls.json")
 
         check_path = pretrained_folder_path / Path(model_weights_filename)
 

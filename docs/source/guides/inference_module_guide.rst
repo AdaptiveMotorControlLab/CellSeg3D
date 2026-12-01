@@ -66,6 +66,11 @@ Interface and functionalities
     Currently the SegResNet and SwinUNetR models require you to provide the size of the images the model was trained with.
     Provided weights use a size of 64, please leave it on the default value if you're not using custom weights.
 
+.. note::
+    Pre-trained weights are downloaded automatically when first needed. By default they are stored inside the installed package.
+    To store them elsewhere, set the ``CELLSEG3D_WEIGHTS_DIR`` environment variable to the desired folder before launching napari,
+    e.g. ``export CELLSEG3D_WEIGHTS_DIR=~/cellseg3d/weights``.
+
 * **Inference parameters**:
 
   * **Window inference**: You can choose to use inference on the entire image at once (disabled) or divide the image (enabled) on smaller chunks, based on your memory constraints.
