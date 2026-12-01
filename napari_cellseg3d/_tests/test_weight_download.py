@@ -48,6 +48,14 @@ def test_existing_weights_in_custom_dir_skip_download(monkeypatch, tmp_path):
     )
 
 
+def test_deprecated_config_weights_dir(monkeypatch, tmp_path):
+    monkeypatch.setenv(WEIGHTS_DIR_ENV_VAR, str(tmp_path))
+    with pytest.deprecated_call():
+        from napari_cellseg3d.config import PRETRAINED_WEIGHTS_DIR
+
+    assert str(tmp_path.resolve()) == PRETRAINED_WEIGHTS_DIR
+
+
 def test_weights_dir_env_var(monkeypatch, tmp_path):
     monkeypatch.delenv(WEIGHTS_DIR_ENV_VAR, raising=False)
     assert get_pretrained_weights_dir() == PACKAGE_PRETRAINED_DIR
