@@ -30,9 +30,9 @@ if __name__ == "__main__":
     model = TestModel()
     model.train()
     model.zero_grad()
-    from napari_cellseg3d.config import PRETRAINED_WEIGHTS_DIR
+    from napari_cellseg3d.utils import get_pretrained_weights_dir
 
     torch.save(
         model.state_dict(),
-        PRETRAINED_WEIGHTS_DIR + f"/{TestModel.weights_file}",
+        get_pretrained_weights_dir() / TestModel.weights_file,
     )

@@ -19,16 +19,13 @@ from monai.transforms import (
 # local
 from napari_cellseg3d import config, utils
 from napari_cellseg3d.code_models.worker_training import WNetTrainingWorker
-from napari_cellseg3d.code_models.workers_utils import (
-    PRETRAINED_WEIGHTS_DIR,
-)
 
 if TYPE_CHECKING:
     from monai.data import DataLoader
 
 logger = utils.LOGGER
 VERBOSE_SCHEDULER = True
-logger.debug(f"PRETRAINED WEIGHT DIR LOCATION : {PRETRAINED_WEIGHTS_DIR}")
+logger.debug(f"PRETRAINED WEIGHT DIR LOCATION : {utils.get_pretrained_weights_dir()}")
 
 
 class LogFixture:

@@ -20,8 +20,6 @@ from napari_cellseg3d.utils import LOGGER as logger
 if TYPE_CHECKING:
     from napari_cellseg3d.code_models.instance_segmentation import ImageStats
 
-PRETRAINED_WEIGHTS_DIR = utils.get_pretrained_weights_dir()
-
 
 class WeightsDownloader:
     """A utility class the downloads the weights of a model when needed."""
@@ -34,7 +32,7 @@ class WeightsDownloader:
         """
         self.log_widget = log_widget
 
-    def download_weights(self, model_name: str, model_weights_filename: str):
+    def download_weights(self, model_name: str, model_weights_filename: str) -> Path:
         """Downloads a specific pretrained model.
 
         This code is adapted from DeepLabCut with permission from MWMathis.
@@ -42,6 +40,9 @@ class WeightsDownloader:
         Args:
             model_name (str): name of the model to download
             model_weights_filename (str): name of the .pth file expected for the model
+
+        Returns:
+            Path: path to the weights file, in utils.get_pretrained_weights_dir()
         """
         import json
         import tarfile
@@ -51,9 +52,9 @@ class WeightsDownloader:
             pbar.update(block_size)
 
         logger.info("*" * 20)
-        pretrained_folder_path = PRETRAINED_WEIGHTS_DIR
+        pretrained_folder_path = utils.get_pretrained_weights_dir()
         pretrained_folder_path.mkdir(parents=True, exist_ok=True)
-        json_path = utils.PRETRAINED_URLS_DIR / Path("pretrained_model_urls.json")
+        json_path = utils.PACKAGE_PRETRAINED_DIR / Path("pretrained_model_urls.json")
 
         check_path = pretrained_folder_path / Path(model_weights_filename)
 
@@ -62,7 +63,7 @@ class WeightsDownloader:
             if self.log_widget is not None:
                 self.log_widget.print_and_log(message, printing=False)
             logger.info(message)
-            return
+            return check_path
 
         with Path.open(json_path) as f:
             neturls = json.load(f)
@@ -111,6 +112,7 @@ class WeightsDownloader:
             raise ValueError(
                 f"Unknown model: {model_name}. Should be one of {', '.join(neturls)}"
             )
+        return check_path
 
 
 class LogSignal(WorkerBaseSignals):

@@ -110,16 +110,16 @@ def test_crf_worker(qtbot):
 
 def test_pretrained_weights_compatibility():
     from napari_cellseg3d.code_models.workers_utils import WeightsDownloader
-    from napari_cellseg3d.config import MODEL_LIST, PRETRAINED_WEIGHTS_DIR
+    from napari_cellseg3d.config import MODEL_LIST
 
     for model_name in MODEL_LIST:
         file_name = MODEL_LIST[model_name].weights_file
-        WeightsDownloader().download_weights(model_name, file_name)
+        weights_path = WeightsDownloader().download_weights(model_name, file_name)
         model = MODEL_LIST[model_name](input_img_size=[64, 64, 64])
         try:
             model.load_state_dict(
                 torch.load(
-                    str(Path(PRETRAINED_WEIGHTS_DIR) / file_name),
+                    str(weights_path),
                     map_location="cpu",
                 ),
                 strict=True,

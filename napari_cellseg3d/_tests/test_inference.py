@@ -8,7 +8,6 @@ from monai.data import DataLoader
 
 from napari_cellseg3d.code_models.worker_inference import InferenceWorker
 from napari_cellseg3d.code_models.workers_utils import (
-    PRETRAINED_WEIGHTS_DIR,
     InferenceResult,
     ONNXModelWrapper,
     WeightsDownloader,
@@ -19,8 +18,7 @@ from napari_cellseg3d.utils import rand_gen
 
 def test_onnx_inference(make_napari_viewer_proxy):
     downloader = WeightsDownloader()
-    downloader.download_weights("WNet_ONNX", "wnet.onnx")
-    path = str(Path(PRETRAINED_WEIGHTS_DIR).resolve() / "wnet.onnx")
+    path = str(downloader.download_weights("WNet_ONNX", "wnet.onnx"))
     assert Path(path).is_file()
     dims = 64
     batch = 1

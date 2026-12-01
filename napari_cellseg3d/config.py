@@ -1,6 +1,7 @@
 """Module to store configuration parameters for napari_cellseg3d."""
 
 import datetime
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
@@ -32,7 +33,18 @@ MODEL_LIST = {
     # "test" : DO NOT USE, reserved for testing
 }
 
-PRETRAINED_WEIGHTS_DIR = str(get_pretrained_weights_dir())
+
+def __getattr__(name):
+    """Provides `PRETRAINED_WEIGHTS_DIR`, deprecated; use `utils.get_pretrained_weights_dir()`."""
+    if name == "PRETRAINED_WEIGHTS_DIR":
+        warnings.warn(
+            "napari_cellseg3d.config.PRETRAINED_WEIGHTS_DIR is deprecated, "
+            "use napari_cellseg3d.utils.get_pretrained_weights_dir() instead",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return str(get_pretrained_weights_dir())
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 ################
@@ -132,7 +144,9 @@ class WeightsInfo:
         use_pretrained (Optional[bool]): whether to use pretrained weights
     """
 
-    path: Optional[str] = PRETRAINED_WEIGHTS_DIR
+    path: Optional[str] = field(
+        default_factory=lambda: str(get_pretrained_weights_dir())
+    )
     use_pretrained: Optional[bool] = False
     use_custom: Optional[bool] = False
 
