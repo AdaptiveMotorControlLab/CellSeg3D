@@ -30,8 +30,8 @@ Definitions of utility functions, classes, and variables
 rand_gen = Generator(PCG64(12345))
 
 WEIGHTS_DIR_ENV_VAR = "CELLSEG3D_WEIGHTS_DIR"
-# Bundled folder holding pretrained_model_urls.json (default download location)
-PRETRAINED_URLS_DIR = (
+# Package folder: holds pretrained_model_urls.json; default weights location
+BUNDLED_PRETRAINED_DIR = (
     Path(__file__).parent.resolve() / "code_models" / "models" / "pretrained"
 )
 
@@ -41,11 +41,12 @@ def get_pretrained_weights_dir() -> Path:
 
     Uses the path set in the CELLSEG3D_WEIGHTS_DIR environment variable if defined,
     otherwise the pretrained folder inside the installed package.
+    Read on each call, so the variable may be set after import.
     """
     custom_dir = os.environ.get(WEIGHTS_DIR_ENV_VAR)
     if custom_dir:
         return Path(custom_dir).expanduser().resolve()
-    return PRETRAINED_URLS_DIR
+    return BUNDLED_PRETRAINED_DIR
 
 
 ####################

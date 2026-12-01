@@ -53,7 +53,7 @@ class WeightsDownloader:
         logger.info("*" * 20)
         pretrained_folder_path = PRETRAINED_WEIGHTS_DIR
         pretrained_folder_path.mkdir(parents=True, exist_ok=True)
-        json_path = utils.PRETRAINED_URLS_DIR / Path("pretrained_model_urls.json")
+        json_path = utils.BUNDLED_PRETRAINED_DIR / Path("pretrained_model_urls.json")
 
         check_path = pretrained_folder_path / Path(model_weights_filename)
 

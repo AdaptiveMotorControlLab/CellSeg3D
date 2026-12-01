@@ -22,13 +22,13 @@ def test_weight_download():
 
 def test_weights_dir_env_var(monkeypatch, tmp_path):
     from napari_cellseg3d.utils import (
-        PRETRAINED_URLS_DIR,
+        BUNDLED_PRETRAINED_DIR,
         WEIGHTS_DIR_ENV_VAR,
         get_pretrained_weights_dir,
     )
 
     monkeypatch.delenv(WEIGHTS_DIR_ENV_VAR, raising=False)
-    assert get_pretrained_weights_dir() == PRETRAINED_URLS_DIR
+    assert get_pretrained_weights_dir() == BUNDLED_PRETRAINED_DIR
 
     monkeypatch.setenv(WEIGHTS_DIR_ENV_VAR, str(tmp_path))
     assert get_pretrained_weights_dir() == tmp_path.resolve()
