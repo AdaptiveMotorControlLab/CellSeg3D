@@ -32,9 +32,6 @@ MODEL_LIST = {
     # "test" : DO NOT USE, reserved for testing
 }
 
-PRETRAINED_WEIGHTS_DIR = str(get_pretrained_weights_dir())
-
-
 ################
 #     Review   #
 ################
@@ -132,7 +129,9 @@ class WeightsInfo:
         use_pretrained (Optional[bool]): whether to use pretrained weights
     """
 
-    path: Optional[str] = PRETRAINED_WEIGHTS_DIR
+    path: Optional[str] = field(
+        default_factory=lambda: str(get_pretrained_weights_dir())
+    )
     use_pretrained: Optional[bool] = False
     use_custom: Optional[bool] = False
 

@@ -53,7 +53,6 @@ from napari_cellseg3d import config, utils
 from napari_cellseg3d.code_models.models.wnet.model import WNet
 from napari_cellseg3d.code_models.models.wnet.soft_Ncuts import SoftNCutsLoss
 from napari_cellseg3d.code_models.workers_utils import (
-    PRETRAINED_WEIGHTS_DIR,
     LogSignal,
     QuantileNormalizationd,
     RemapTensor,
@@ -78,7 +77,7 @@ except (ImportError, ModuleNotFoundError):
     )
     WANDB_INSTALLED = False
 
-logger.debug(f"PRETRAINED WEIGHT DIR LOCATION : {PRETRAINED_WEIGHTS_DIR}")
+logger.debug(f"PRETRAINED WEIGHT DIR LOCATION : {utils.get_pretrained_weights_dir()}")
 
 """
 Writing something to log messages from outside the main thread needs specific care,
@@ -501,8 +500,9 @@ class WNetTrainingWorker(TrainingWorkerBase):
                     )
 
                     weights_file = WNet_.weights_file
-                    self.downloader.download_weights("WNet3D", weights_file)
-                    weights = str(PRETRAINED_WEIGHTS_DIR / Path(weights_file))
+                    weights = str(
+                        self.downloader.download_weights("WNet3D", weights_file)
+                    )
                     self.config.weights_info.path = weights
 
                 if self.config.weights_info.use_custom:
@@ -1404,8 +1404,9 @@ class SupervisedTrainingWorker(TrainingWorkerBase):
             if weights_config.use_custom or weights_config.use_pretrained:
                 if weights_config.use_pretrained:
                     weights_file = model_class.weights_file
-                    self.downloader.download_weights(model_name, weights_file)
-                    weights = str(PRETRAINED_WEIGHTS_DIR / Path(weights_file))
+                    weights = str(
+                        self.downloader.download_weights(model_name, weights_file)
+                    )
                     weights_config.path = weights
                 elif weights_config.use_custom:
                     weights = str(Path(weights_config.path))

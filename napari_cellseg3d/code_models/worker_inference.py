@@ -34,7 +34,6 @@ from napari_cellseg3d.code_models.instance_segmentation import (
     volume_stats,
 )
 from napari_cellseg3d.code_models.workers_utils import (
-    PRETRAINED_WEIGHTS_DIR,
     InferenceResult,
     LogSignal,
     ONNXModelWrapper,
@@ -871,12 +870,11 @@ class InferenceWorker(GeneratorWorker):
                 if weights_config.use_custom:
                     weights = weights_config.path
                 else:
-                    self.downloader.download_weights(
-                        model_name,
-                        model_class.weights_file,
-                    )
                     weights = str(
-                        PRETRAINED_WEIGHTS_DIR / Path(model_class.weights_file)
+                        self.downloader.download_weights(
+                            model_name,
+                            model_class.weights_file,
+                        )
                     )
                 try:
                     missing = (
