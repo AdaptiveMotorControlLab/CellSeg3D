@@ -31,7 +31,7 @@ rand_gen = Generator(PCG64(12345))
 
 WEIGHTS_DIR_ENV_VAR = "CELLSEG3D_WEIGHTS_DIR"
 # Package folder: holds pretrained_model_urls.json; default weights location
-BUNDLED_PRETRAINED_DIR = (
+PACKAGE_PRETRAINED_DIR = (
     Path(__file__).parent.resolve() / "code_models" / "models" / "pretrained"
 )
 
@@ -46,7 +46,7 @@ def get_pretrained_weights_dir() -> Path:
     custom_dir = os.environ.get(WEIGHTS_DIR_ENV_VAR)
     if custom_dir:
         return Path(custom_dir).expanduser().resolve()
-    return BUNDLED_PRETRAINED_DIR
+    return PACKAGE_PRETRAINED_DIR
 
 
 ####################

@@ -4,7 +4,7 @@ import pytest
 
 from napari_cellseg3d.code_models.workers_utils import WeightsDownloader
 from napari_cellseg3d.utils import (
-    BUNDLED_PRETRAINED_DIR,
+    PACKAGE_PRETRAINED_DIR,
     WEIGHTS_DIR_ENV_VAR,
     get_pretrained_weights_dir,
 )
@@ -50,10 +50,10 @@ def test_existing_weights_in_custom_dir_skip_download(monkeypatch, tmp_path):
 
 def test_weights_dir_env_var(monkeypatch, tmp_path):
     monkeypatch.delenv(WEIGHTS_DIR_ENV_VAR, raising=False)
-    assert get_pretrained_weights_dir() == BUNDLED_PRETRAINED_DIR
+    assert get_pretrained_weights_dir() == PACKAGE_PRETRAINED_DIR
 
     monkeypatch.setenv(WEIGHTS_DIR_ENV_VAR, "")
-    assert get_pretrained_weights_dir() == BUNDLED_PRETRAINED_DIR
+    assert get_pretrained_weights_dir() == PACKAGE_PRETRAINED_DIR
 
     monkeypatch.setenv(WEIGHTS_DIR_ENV_VAR, str(tmp_path))
     assert get_pretrained_weights_dir() == tmp_path.resolve()
