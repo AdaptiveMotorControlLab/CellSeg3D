@@ -66,7 +66,13 @@ F1-score is computed from the Intersection over Union (IoU) with ground truth la
 
 Read the [article here !](https://elifesciences.org/articles/99848)
 
-### **New version: v0.2.5**
+### **New version: v0.2.6**
+
+- v0.2.6:
+
+  - Pretrained weights folder can be set with the `CELLSEG3D_WEIGHTS_DIR` environment variable, e.g. for read-only installs (Thanks to @guiwitz!)
+  - Full API reference added to the [documentation](https://adaptivemotorcontrollab.github.io/CellSeg3D/api/)
+  - Review plugin guide updated
 
 - v0.2.5:
 
